@@ -1,0 +1,103 @@
+*, *::before, *::after { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+:root {
+  /* Colours */
+  --cream: #F9F5EF;
+  --cream-dark: #EFE9DF;
+  --sand: #D4C5AA;
+  --terracotta: #C4714A;
+  --terracotta-light: #D4896A;
+  --terracotta-dark: #A35A38;
+  --sage: #7A9E7E;
+  --sage-light: #9AB89E;
+  --charcoal: #2C2C2C;
+  --charcoal-mid: #4A4A4A;
+  --charcoal-light: #6B6B6B;
+  --white: #FFFFFF;
+  --alert-red: #C0392B;
+  --alert-bg: #FDF2F2;
+  --success: #27AE60;
+
+  /* Fonts */
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+  --shadow-xl: 0 16px 48px rgba(0,0,0,0.12);
+
+  /* Transition speed */
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { 
+  scroll-behavior: smooth; 
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--charcoal);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ──────────────────────────────── */
+::-webkit-scrollbar { 
+  width: 6px; 
+}
+::-webkit-scrollbar-track { 
+  background: var(--cream-dark); 
+}
+::-webkit-scrollbar-thumb { 
+  background: var(--sand); 
+  border-radius: 3px; 
+}
+::-webkit-scrollbar-thumb:hover { 
+  background: var(--terracotta-light); 
+}
+
+/* ── Animations ─────────────────────────────── */
+@keyframes fadeInUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes scan-line {
+  0%   { top: 0%; }
+  100% { top: 100%; }
+}
+
+/* ── Utility classes ────────────────────────── */
+.fade-in    { animation: fadeIn    0.5s ease forwards; }
+.fade-in-up { animation: fadeInUp  0.5s ease forwards; }
